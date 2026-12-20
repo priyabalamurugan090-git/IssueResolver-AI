@@ -105,7 +105,7 @@ export function IssueResolver() {
     const id = Date.now() + Math.random()
     setMessages((previous) => [...previous, { id, query, service, loading: true }])
      try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/ask`, {
+        const response = await fetch('https://onrender.com', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, service, category }),
     })
