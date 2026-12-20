@@ -104,11 +104,12 @@ export function IssueResolver() {
     saveHistory(query)
     const id = Date.now() + Math.random()
     setMessages((previous) => [...previous, { id, query, service, loading: true }])
-    try {
-      const response = await fetch('http://localhost:8000/ask', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, service, category }),
-      })
+     try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/ask`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, service, category }),
+    })
+
       if (!response.ok) throw new Error(`The troubleshooting service returned an error (${response.status}).`)
       const data = await response.json() as Partial<Reply>
       if (typeof data.answer !== 'string' || !Array.isArray(data.steps) || data.steps.some((step) => typeof step !== 'string')) {
