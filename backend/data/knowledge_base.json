@@ -1,0 +1,178 @@
+[
+  {
+    "id": "comp_01",
+    "service": "Computer",
+    "category": "Computer Issues & Settings",
+    "issue": "Windows laptop slow, hanging, freezing, or slow startup after password",
+    "symptoms": "password potu romba neram on agala, laptop slow, screen freeze, hanging",
+    "steps": [
+      "Restart your PC once (Start > Power > Restart) to clear stuck background processes.",
+      "Press Ctrl + Shift + Esc to open Task Manager, go to Startup apps, and Disable heavy apps you do not need at boot.",
+      "Press Win + R, type 'temp' and delete all files; repeat with '%temp%' to clear junk cache.",
+      "Ensure your C: drive has at least 15-20 GB free storage space.",
+      "Open Windows Update in Settings and install any pending system or driver updates."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "comp_02",
+    "service": "Computer",
+    "category": "Computer Issues & Settings",
+    "issue": "Blue screen (BSOD), black screen, or frequent app crashes",
+    "symptoms": "blue screen error, black screen after login, app crash, sudden restart",
+    "steps": [
+      "Unplug all external USB drives, controllers, or hubs and restart the computer.",
+      "For a black screen, press Win + Ctrl + Shift + B simultaneously to reset the graphics driver.",
+      "Open Command Prompt as Administrator and run 'sfc /scannow' to repair corrupted Windows system files.",
+      "Open Settings > Windows Update > Update history and uninstall any recent faulty update if the crash started today."
+    ],
+    "technician_alert": true
+  },
+  {
+    "id": "comp_03",
+    "service": "Computer",
+    "category": "Computer Issues & Settings",
+    "issue": "Overheating, fast battery drain, or storage full",
+    "symptoms": "laptop overheating, fan loud noise, battery draining fast, C drive full",
+    "steps": [
+      "Place the laptop on a hard, flat surface so air vents are not blocked (avoid beds or pillows).",
+      "Click the Battery icon in the taskbar and switch Power Mode to 'Best power efficiency' or 'Balanced'.",
+      "Open Settings > System > Storage and turn on 'Storage Sense' to automatically clean temporary files.",
+      "Check Task Manager > Processes to close any app using over 70% CPU."
+    ],
+    "technician_alert": true
+  },
+  {
+    "id": "comp_04",
+    "service": "Computer",
+    "category": "Computer Issues & Settings",
+    "issue": "Wi-Fi, Bluetooth, Display, Sound, or User Account settings",
+    "symptoms": "wifi not connecting, bluetooth missing, no sound, display resolution, new laptop setup",
+    "steps": [
+      "For Wi-Fi/Bluetooth: Open Settings > Network & internet > Advanced network settings > Network reset.",
+      "For Sound/Display: Right-click the Start button > Device Manager, expand Sound/Display adapters, right-click your driver and select 'Update driver'.",
+      "For New Laptop Setup: Check Windows Update, remove unused pre-installed bloatware apps in Settings > Apps, and sign in with your Microsoft Account."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "comp_05",
+    "service": "Computer",
+    "category": "Computer Issues & Settings",
+    "issue": "Download issues or malware/virus suspicion",
+    "symptoms": "chrome download failed, virus alert, popup ads, malware",
+    "steps": [
+      "Pause and resume the download, or check if your C: drive has enough free space.",
+      "Open Windows Security > Virus & threat protection > Scan options > select 'Full scan' and run it.",
+      "Remove unknown browser extensions in Chrome/Edge (Menu > Extensions > Manage Extensions)."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "dev_01",
+    "service": "Computer",
+    "category": "Installation & AI Dev Setups",
+    "issue": "Python or Node.js installation & PATH environment variable error",
+    "symptoms": "python is not recognized, pip error, npm not found, PATH issue, install fail",
+    "steps": [
+      "Download the official installer from python.org or nodejs.org (LTS version) and check 'Add to PATH' during installation.",
+      "If already installed, search 'Edit the system environment variables' in Windows Search and click 'Environment Variables'.",
+      "Under System variables, select 'Path' > Edit > New, and add your Python/Node installation folder path.",
+      "Click OK, completely close and reopen VS Code or Terminal, and test with 'python --version' or 'node -v'."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "dev_02",
+    "service": "Computer",
+    "category": "Installation & AI Dev Setups",
+    "issue": "VS Code, Git, GitHub login, SSH, or Personal Access Token issues",
+    "symptoms": "git push failed, github authentication error, ssh key setup, vs code extension error",
+    "steps": [
+      "Install Git from git-scm.com and configure your identity: run 'git config --global user.name \"YourName\"' and 'git config --global user.email \"you@email.com\"'.",
+      "For GitHub login errors, sign in directly via VS Code Accounts icon (bottom-left) to authorize GitHub automatically.",
+      "If using SSH, generate a key with 'ssh-keygen -t ed25519' and paste the public key (~/.ssh/id_ed25519.pub) into GitHub Settings > SSH and GPG keys.",
+      "For VS Code extension issues, reload VS Code (Ctrl + Shift + P > 'Developer: Reload Window') or check internet proxy settings."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "dev_03",
+    "service": "Computer",
+    "category": "Installation & AI Dev Setups",
+    "issue": "Google Antigravity IDE login, OS version support, or setup issues",
+    "symptoms": "antigravity login issue, ide not opening, os version not supported",
+    "steps": [
+      "Verify your OS meets minimum requirements (Windows 10/11 64-bit with updated WebView2 runtime).",
+      "Clear browser cookies or try signing in with your Google Account in an Incognito/default browser window when redirected.",
+      "Run the IDE as Administrator once if local workspace permissions are blocked by Windows Defender."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "mob_01",
+    "service": "Mobile",
+    "category": "Mobile Issues",
+    "issue": "Android Wi-Fi, mobile data, or Bluetooth connection issues",
+    "symptoms": "mobile data not working, wifi connected no internet, bluetooth not pairing",
+    "steps": [
+      "Turn Airplane Mode ON for 15 seconds, then turn it OFF to refresh network signals.",
+      "Go to Settings > Network & internet > SIMs and verify Mobile Data and Roaming/4G-5G Preferred Network Type are enabled.",
+      "Go to Settings > System > Reset options > 'Reset Wi-Fi, mobile & Bluetooth' (this will not delete your photos or apps)."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "mob_02",
+    "service": "Mobile",
+    "category": "Mobile Issues",
+    "issue": "Phone storage full and app cache cleanup",
+    "symptoms": "phone storage full, space running out, cannot install app, clear cache",
+    "steps": [
+      "Open Settings > Apps, select heavy apps (Instagram, YouTube, Chrome, WhatsApp), tap Storage & cache > 'Clear cache'.",
+      "Open the 'Files by Google' app and use the Clean tab to delete junk files, large duplicate videos, and old memes.",
+      "Back up photos/videos to Google Photos and free up device space."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "mob_03",
+    "service": "Mobile",
+    "category": "Mobile Issues",
+    "issue": "Google / Apple ID login, OTP not received, or password reset",
+    "symptoms": "otp varala, google account login issue, forgot password",
+    "steps": [
+      "Check if Airplane Mode is off and you have active SMS network bars; restart your phone to refresh SMS delivery.",
+      "Ensure your phone's Date & Time is set to 'Automatic' in Settings > System > Date & time (wrong time blocks OTPs and logins).",
+      "Use the official 'Forgot password' recovery flow on google.com or apple.com using your recovery email/phone."
+    ],
+    "technician_alert": false
+  },
+  {
+    "id": "mob_04",
+    "service": "Mobile",
+    "category": "Mobile Issues",
+    "issue": "Phone lagging, app crashing, battery drain, or overheating",
+    "symptoms": "phone hang, heating issue, battery drain fast, app keeps stopping",
+    "steps": [
+      "Close all background apps from the Recent Apps screen and restart your phone.",
+      "Open Google Play Store > Manage apps & device > Update all outdated apps.",
+      "Go to Settings > Battery > Battery usage to identify and restrict any app draining battery in the background.",
+      "Remove thick phone cases while charging and avoid gaming while plugged in."
+    ],
+    "technician_alert": true
+  },
+  {
+    "id": "mob_05",
+    "service": "Mobile",
+    "category": "Mobile Issues",
+    "issue": "System update fail, boot loop, or PC USB connection issue",
+    "symptoms": "phone stuck on logo, boot loop, update failed, pc not detecting phone",
+    "steps": [
+      "For PC Connection: Unlock your phone screen, pull down the notification shade, tap 'Charging this device via USB', and switch it to 'File Transfer (MTP)'.",
+      "For Update Fail: Ensure at least 50% battery and 5 GB free storage before retrying the system update on stable Wi-Fi.",
+      "For Boot Loop: Press and hold Power + Volume Down for 15 seconds to force reboot. If it still stays stuck on the brand logo, stop and visit an authorized service center."
+    ],
+    "technician_alert": true
+  }
+]
