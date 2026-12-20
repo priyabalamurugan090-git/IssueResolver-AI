@@ -105,7 +105,9 @@ export function IssueResolver() {
     const id = Date.now() + Math.random()
     setMessages((previous) => [...previous, { id, query, service, loading: true }])
      try {
-        const response = await fetch('https://onrender.com', {
+         const apiBase = ['https://', 'issueresolver-ai', '.onrender.com'].join('').trim();
+         const response = await fetch(`${apiBase}/ask`, {
+
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, service, category }),
     })
