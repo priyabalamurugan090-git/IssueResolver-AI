@@ -9,12 +9,15 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from pypdf import PdfReader
-from langchain_google_genai import ChatGoogleGenerativeAI
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import Chroma
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_core.messages import HumanMessage
 
 load_dotenv()
 
-app = FastAPI(title="MediMitra GenAI Backend")
+app = FastAPI(title="MediMitra GenAI RAG Backend")
 
 app.add_middleware(
     CORSMiddleware,
@@ -29,13 +32,21 @@ def health_check():
     return {"status": "MediMitra AI Backend is running!"}
 
 API_KEY = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+
+embeddings = GoogleGenerativeAIEmbeddings(
+    model="models/gemini-embedding-001",
+    google_api_key=API_KEY,
+)
+
+CHROMA_DIR = "./chroma_db"
+vectorstore = Chroma(persist_directory=CHROMA_DIR, embedding_function=embeddings)
+
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
     temperature=0.3,
     google_api_key=API_KEY,
 )
 
-user_reports_store = {}
 share_links = {}
 
 class ChatRequest(BaseModel):
@@ -69,7 +80,7 @@ async def upload_report(file: UploadFile = File(...), user_id: str = Form("demo_
                 ]
             )
             response = llm.invoke([message])
-            extracted_text = f"Report ({file.filename}): " + str(response.content)
+            extracted_text = f"Medical Image Report ({file.filename}): " + str(response.content)
         else:
             if filename_lower.endswith(".pdf"):
                 reader = PdfReader(io.BytesIO(content))
@@ -83,7 +94,15 @@ async def upload_report(file: UploadFile = File(...), user_id: str = Form("demo_
 
             response = llm.invoke(f"{prompt_instructions}\n\nReport Text:\n{extracted_text[:4000]}")
 
-        user_reports_store.setdefault(user_id, []).append(extracted_text[:3000])
+        try:
+            splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+            chunks = splitter.create_documents(
+                [extracted_text],
+                metadatas=[{"user_id": user_id, "source": file.filename or "report"}]
+            )
+            vectorstore.add_documents(chunks)
+        except Exception as db_err:
+            print("ChromaDB warning:", db_err)
 
         raw = str(response.content).replace("```json", "").replace("```", "").strip()
         try:
@@ -93,13 +112,17 @@ async def upload_report(file: UploadFile = File(...), user_id: str = Form("demo_
 
         return {"filename": file.filename, "analysis": structured_data}
     except Exception as e:
+        print("Upload error:", str(e))
         return JSONResponse(status_code=500, content={"error": str(e)})
 
 @app.post("/api/chat")
 async def rag_chat(req: ChatRequest):
     try:
-        reports = user_reports_store.get(req.user_id, [])
-        context = "\n".join(reports[-2:]) if reports else "No reports uploaded yet."
+        try:
+            docs = vectorstore.similarity_search(req.question, k=3, filter={"user_id": req.user_id})
+            context = "\n".join([d.page_content for d in docs]) if docs else "No reports uploaded yet."
+        except Exception:
+            context = "No reports uploaded yet."
 
         lang_instruction = {
             "English": "Reply in clear, simple, supportive English.",
